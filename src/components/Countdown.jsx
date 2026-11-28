@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { INVITATION } from '../data/invitation';
 import { DEFAULT_VIEWPORT, fadeUp, scaleReveal } from '../animations/variants';
 
@@ -102,20 +102,7 @@ export default function Countdown() {
                   </div>
 
                   <div className="countdown-niche-body">
-                    <div style={{ overflow: 'hidden' }}>
-                      <AnimatePresence mode="popLayout" initial={false}>
-                        <motion.div
-                          key={unit.value}
-                          className="countdown-niche-value"
-                          initial={{ y: 8, opacity: 0.4 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          exit={{ y: -8, opacity: 0 }}
-                          transition={{ duration: 0.25, ease: 'easeOut' }}
-                        >
-                          {unit.value}
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
+                    <div className="countdown-niche-value">{unit.value}</div>
                     <div className="countdown-niche-label">{unit.label}</div>
                   </div>
                 </div>

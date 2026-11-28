@@ -132,17 +132,6 @@ a:focus-visible {
   z-index: 2;
 }
 
-/* GPU Performance containment for smooth 60fps scrolling on mobile devices */
-#family,
-#ring-exchange,
-#portraits,
-#countdown,
-#venue,
-#closing-dua {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 650px;
-}
-
 .section-header {
   text-align: center;
   max-width: 680px;
@@ -1205,6 +1194,7 @@ a:focus-visible {
   font-size: clamp(1.45rem, 5.2vw, 2.65rem);
   font-weight: 600;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
   color: var(--antique-gold-bright);
   text-shadow:
     0 2px 14px rgba(0, 0, 0, 0.5),
@@ -1533,9 +1523,12 @@ a:focus-visible {
 
 .music-bar {
   width: 2.5px;
-  height: 5px;
+  height: 14px;
   border-radius: 2px;
   background: var(--antique-gold-bright);
+  transform-origin: bottom center;
+  transform: scaleY(0.35);
+  will-change: transform;
 }
 
 .music-bar.is-playing {

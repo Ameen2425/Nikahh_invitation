@@ -2,6 +2,10 @@
 
 /* Mobile Optimization (<= 768px): Zero-lag GPU rendering */
 @media (max-width: 768px) {
+  body {
+    background-image: linear-gradient(180deg, #073B32 0%, #052620 100%) !important;
+  }
+
   /* Disable expensive backdrop blurs across all scrolling elements */
   .emerald-glass,
   .emerald-glass-soft,

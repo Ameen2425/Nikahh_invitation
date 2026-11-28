@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FEATURED_RING_MEMORIES } from '../data/photos';
-import { DEFAULT_VIEWPORT, fadeUp, imageReveal, scaleReveal } from '../animations/variants';
+import { DEFAULT_VIEWPORT, fadeUp, scaleReveal } from '../animations/variants';
 
 export default function FeaturedMemories({ onSelectPhoto }) {
   return (
@@ -59,16 +59,12 @@ export default function FeaturedMemories({ onSelectPhoto }) {
                 <span className="mughal-corner mughal-corner-bl" aria-hidden="true" />
                 <span className="mughal-corner mughal-corner-br" aria-hidden="true" />
 
-                <motion.img
+                <img
                   src={memory.src}
                   alt={memory.alt}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   style={{ objectPosition: memory.objectPosition }}
-                  variants={imageReveal}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={DEFAULT_VIEWPORT}
                 />
               </div>
 

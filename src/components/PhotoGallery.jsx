@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FEATURED_RING_MEMORIES, GALLERY_PHOTOS } from '../data/photos';
-import { DEFAULT_VIEWPORT, fadeUp, imageReveal, scaleReveal } from '../animations/variants';
+import { DEFAULT_VIEWPORT, fadeUp, scaleReveal } from '../animations/variants';
 
 /**
  * Editorial portrait-focused photography showcase.
@@ -67,16 +67,12 @@ export default function PhotoGallery({ onSelectPhoto }) {
                 <span className="mughal-corner mughal-corner-bl" aria-hidden="true" />
                 <span className="mughal-corner mughal-corner-br" aria-hidden="true" />
 
-                <motion.img
+                <img
                   src={photo.src}
                   alt={photo.alt}
-                  loading={index < 2 ? 'eager' : 'lazy'}
+                  loading={index < 3 ? 'eager' : 'lazy'}
                   decoding="async"
                   style={{ objectPosition: photo.objectPosition }}
-                  variants={imageReveal}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={DEFAULT_VIEWPORT}
                 />
               </div>
 

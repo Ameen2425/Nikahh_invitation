@@ -134,32 +134,36 @@
 @keyframes musicBarBounce {
   0%,
   100% {
-    height: 4px;
+    transform: scaleY(0.32);
   }
   50% {
-    height: 14px;
+    transform: scaleY(1);
   }
 }
 
 /* Mobile Performance Tuning */
 @media (max-width: 768px) {
-  /* Reduce petal count from 14 to 6 on mobile to guarantee smooth 60fps */
-  .rose-petal-track:nth-child(n+7) {
+  /* Limit to 4 lightweight 2D falling petals on mobile for buttery 60fps scroll */
+  .rose-petal-track:nth-child(n+5) {
     display: none !important;
   }
 
   .rose-petal-shape {
     box-shadow: none !important;
+    animation: none !important;
   }
 
-  /* Simplify ripple rings: keep 1 gentle ring, hide extra layers and heavy blur */
+  /* Static subtle ring on mobile so no infinite scale animation competes with scroll */
   .ripple-ring-rose,
   .ripple-ring-gold {
     display: none !important;
   }
 
   .ripple-ring {
-    box-shadow: 0 0 8px rgba(198, 164, 90, 0.25) !important;
+    animation: none !important;
+    opacity: 0.22;
+    transform: scale(1);
+    box-shadow: none !important;
   }
 
   /* Reduce opening screen floating particles on mobile */
