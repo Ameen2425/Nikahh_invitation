@@ -185,6 +185,13 @@ export default function Opening({ onOpen }) {
                 />
               </svg>
 
+              {/* Gold Embossed Title on Envelope */}
+              <div className="envelope-embossed-title" aria-hidden="true">
+                <span className="envelope-embossed-sparkle">✦</span>
+                <span className="envelope-embossed-text">{INVITATION.envelopeTitle}</span>
+                <span className="envelope-embossed-sparkle">✦</span>
+              </div>
+
               {/* Mughal Corner Ornaments */}
               <span className="mughal-corner mughal-corner-tl" />
               <span className="mughal-corner mughal-corner-tr" />

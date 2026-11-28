@@ -1,4 +1,5 @@
 export const INVITATION = {
+  envelopeTitle: "ABDUL'S INVITATION",
   bismillahArabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   bismillahEnglish: 'In the Name of Allah, the Most Gracious, the Most Merciful',
   title: 'Nikah Invitation',
