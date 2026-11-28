@@ -31,7 +31,7 @@ export const FEATURED_RING_MEMORIES = [
 export const GALLERY_PHOTOS = [
   {
     id: 'gallery-1',
-    src: '/images/gallery/photo-04-couple-seated.jpg',
+    src: '/images/gallery/photo-04-couple-seated.jpg?v=2',
     alt: 'Shaik Mahaboob Basha and Khursheed Bee seated together beneath floral arches and their MK monogram',
     caption: 'Together Beneath the Floral Arch',
     orientation: 'landscape',
@@ -40,7 +40,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'gallery-2',
-    src: '/images/gallery/photo-01-bride-gaze.jpg',
+    src: '/images/gallery/photo-01-bride-gaze.jpg?v=2',
     alt: 'Khursheed Bee looking warmly toward Shaik Mahaboob Basha in her gold-embroidered veil',
     caption: 'A Quiet Glance of Grace',
     orientation: 'portrait',
@@ -48,7 +48,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'gallery-3',
-    src: '/images/gallery/photo-05-couple-garlands.jpg',
+    src: '/images/gallery/photo-05-couple-garlands.jpg?v=3',
     alt: 'Shaik Mahaboob Basha and Khursheed Bee standing together adorned in rose garlands',
     caption: 'Adorned in Roses & Blessings',
     orientation: 'portrait',
@@ -64,7 +64,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'gallery-5',
-    src: '/images/gallery/photo-08-groom-sherwani.jpg',
+    src: '/images/gallery/photo-08-groom-sherwani.jpg?v=3',
     alt: 'Shaik Mahaboob Basha in an ivory embroidered sherwani and traditional cap',
     caption: 'Dignity & Grace',
     orientation: 'portrait',
@@ -72,7 +72,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'gallery-7',
-    src: '/images/gallery/photo-07-bride-blossom.jpg',
+    src: '/images/gallery/photo-07-bride-blossom.jpg?v=2',
     alt: 'Khursheed Bee smiling softly beside sunlit foliage in a gold-embroidered veil',
     caption: 'Radiant Grace',
     orientation: 'portrait',
@@ -80,7 +80,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'gallery-8',
-    src: '/images/gallery/photo-09-groom-garden.jpg',
+    src: '/images/gallery/photo-09-groom-garden.jpg?v=2',
     alt: 'Shaik Mahaboob Basha outdoors in an embroidered ivory sherwani',
     caption: 'A Calm & Joyful Heart',
     orientation: 'portrait',
