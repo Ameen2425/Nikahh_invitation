@@ -436,25 +436,25 @@ a:focus-visible {
   z-index: 2;
 }
 
-/* Gold Embossed Title Plaque on Envelope */
+/* Gold Embossed Title Plaque at Top of Envelope */
 .envelope-embossed-title {
   position: absolute;
-  bottom: clamp(14px, 4vw, 24px);
+  top: clamp(10px, 2.8vw, 18px);
   left: 50%;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.4rem 1.15rem;
+  padding: 0.38rem 1.15rem;
   border-radius: var(--radius-pill);
-  background: rgba(4, 28, 23, 0.85);
+  background: rgba(4, 28, 23, 0.88);
   border: 1.2px solid rgba(236, 200, 128, 0.65);
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.55),
     0 0 16px rgba(236, 200, 128, 0.16),
     inset 0 1px 0 rgba(255, 245, 225, 0.25);
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
   white-space: nowrap;
 }

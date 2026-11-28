@@ -185,13 +185,6 @@ export default function Opening({ onOpen }) {
                 />
               </svg>
 
-              {/* Gold Embossed Title on Envelope */}
-              <div className="envelope-embossed-title" aria-hidden="true">
-                <span className="envelope-embossed-sparkle">✦</span>
-                <span className="envelope-embossed-text">{INVITATION.envelopeTitle}</span>
-                <span className="envelope-embossed-sparkle">✦</span>
-              </div>
-
               {/* Mughal Corner Ornaments */}
               <span className="mughal-corner mughal-corner-tl" />
               <span className="mughal-corner mughal-corner-tr" />
@@ -241,6 +234,13 @@ export default function Opening({ onOpen }) {
                   strokeDasharray="4 3"
                 />
               </svg>
+
+              {/* Gold Embossed Title at Top of Envelope */}
+              <div className="envelope-embossed-title" aria-hidden="true">
+                <span className="envelope-embossed-sparkle">✦</span>
+                <span className="envelope-embossed-text">{INVITATION.envelopeTitle}</span>
+                <span className="envelope-embossed-sparkle">✦</span>
+              </div>
             </motion.div>
 
             {/* Gold Wax Seal — centered via flex wrapper so Framer Motion scale never shifts position */}
