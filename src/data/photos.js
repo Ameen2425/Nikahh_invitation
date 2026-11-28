@@ -71,14 +71,6 @@ export const GALLERY_PHOTOS = [
     objectPosition: '50% 18%',
   },
   {
-    id: 'gallery-6',
-    src: '/images/gallery/photo-06-couple-portrait.jpg',
-    alt: 'Shaik Mahaboob Basha and Khursheed Bee standing side by side with garlands',
-    caption: 'Written in Destiny',
-    orientation: 'portrait',
-    objectPosition: '50% 18%',
-  },
-  {
     id: 'gallery-7',
     src: '/images/gallery/photo-07-bride-blossom.jpg',
     alt: 'Khursheed Bee smiling softly beside sunlit foliage in a gold-embroidered veil',
