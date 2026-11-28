@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { INVITATION } from '../data/invitation';
 import { DEFAULT_VIEWPORT, fadeUp, scaleReveal } from '../animations/variants';
-import ShareButton from './ShareButton';
+import AddToCalendar from './AddToCalendar';
 
 export default function ClosingDua() {
   return (
@@ -105,7 +105,7 @@ export default function ClosingDua() {
             {INVITATION.groom.name} &amp; {INVITATION.bride.name}
           </motion.p>
 
-          <ShareButton />
+          <AddToCalendar />
         </motion.div>
       </div>
     </section>

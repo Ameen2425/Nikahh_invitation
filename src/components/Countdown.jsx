@@ -36,8 +36,8 @@ export default function Countdown() {
   const units = [
     { key: 'days', label: 'Days', value: timeLeft.days },
     { key: 'hours', label: 'Hours', value: timeLeft.hours },
-    { key: 'minutes', label: 'Minutes', value: timeLeft.minutes },
-    { key: 'seconds', label: 'Seconds', value: timeLeft.seconds },
+    { key: 'minutes', label: 'Mins', value: timeLeft.minutes },
+    { key: 'seconds', label: 'Secs', value: timeLeft.seconds },
   ];
 
   return (
@@ -83,25 +83,51 @@ export default function Countdown() {
             Alhamdulillah — The Blessed Nikah Day Has Arrived
           </p>
         ) : (
-          <div className="countdown-grid" role="timer" aria-live="off">
-            {units.map((unit) => (
-              <div key={unit.key} className="countdown-unit">
-                <div style={{ overflow: 'hidden' }}>
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div
-                      key={unit.value}
-                      className="countdown-value"
-                      initial={{ y: 8, opacity: 0.4 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -8, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: 'easeOut' }}
-                    >
-                      {unit.value}
-                    </motion.div>
-                  </AnimatePresence>
+          /* Gilded Mughal Arched Niche Colonnade */
+          <div className="countdown-arch-colonnade" role="timer" aria-live="off">
+            {units.map((unit, idx) => (
+              <React.Fragment key={unit.key}>
+                <div className="countdown-niche-unit">
+                  {/* Miniature Mughal Arch Top */}
+                  <div className="countdown-niche-arch" aria-hidden="true">
+                    <svg viewBox="0 0 70 24" preserveAspectRatio="none">
+                      <path
+                        d="M2 24 C2 10 18 2 35 2 C52 2 68 10 68 24"
+                        stroke="#ECC880"
+                        strokeWidth="1.2"
+                        fill="none"
+                      />
+                      <polygon points="35,1 38,5 35,9 32,5" fill="#ECC880" />
+                    </svg>
+                  </div>
+
+                  <div className="countdown-niche-body">
+                    <div style={{ overflow: 'hidden' }}>
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.div
+                          key={unit.value}
+                          className="countdown-niche-value"
+                          initial={{ y: 8, opacity: 0.4 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          exit={{ y: -8, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: 'easeOut' }}
+                        >
+                          {unit.value}
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                    <div className="countdown-niche-label">{unit.label}</div>
+                  </div>
                 </div>
-                <div className="countdown-label">{unit.label}</div>
-              </div>
+
+                {/* Colonnade Separator (dots between units) */}
+                {idx < units.length - 1 && (
+                  <div className="countdown-colonnade-sep" aria-hidden="true">
+                    <span className="sep-diamond" />
+                    <span className="sep-diamond" />
+                  </div>
+                )}
+              </React.Fragment>
             ))}
           </div>
         )}

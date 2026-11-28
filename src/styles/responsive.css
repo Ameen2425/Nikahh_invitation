@@ -6,8 +6,22 @@
     padding: 2.1rem 1.1rem 1.9rem;
   }
 
-  .countdown-grid {
-    gap: 0.6rem;
+  .countdown-arch-colonnade {
+    gap: 0.25rem;
+  }
+
+  .countdown-niche-value {
+    font-size: 1.35rem;
+  }
+
+  .countdown-niche-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  .sep-diamond {
+    width: 3.5px;
+    height: 3.5px;
   }
 
   .music-label {
@@ -22,9 +36,8 @@
     gap: 1.75rem;
   }
 
-  .countdown-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+  .countdown-arch-colonnade {
+    gap: 1.25rem;
   }
 
   .editorial-portraits-list {

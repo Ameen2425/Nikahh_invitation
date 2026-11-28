@@ -10,8 +10,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom'],
-          motion: ['framer-motion'],
-          swiper: ['swiper']
+          motion: ['framer-motion']
         }
       }
     }
