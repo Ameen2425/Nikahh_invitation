@@ -94,15 +94,6 @@ export const GALLERY_PHOTOS = [
     orientation: 'portrait',
     objectPosition: '50% 20%',
   },
-  {
-    id: 'gallery-9',
-    src: '/images/gallery/photo-03-bride-garden.jpg',
-    alt: 'Khursheed Bee smiling softly beside red hibiscus blossoms',
-    caption: 'Blossoming Joy',
-    orientation: 'portrait',
-    objectPosition: '65% 30%',
-    featuredInGrid: true,
-  },
 ];
 
 export const ALL_GALLERY_ITEMS = [
