@@ -4,7 +4,7 @@ import { Calendar, Check } from 'lucide-react';
 import { INVITATION } from '../data/invitation';
 import { buttonTapHover } from '../animations/variants';
 
-export default function AddToCalendar({ shareButton = null }) {
+export default function AddToCalendar() {
   const [added, setAdded] = useState(false);
 
   const handleAddToCalendar = () => {
@@ -32,29 +32,25 @@ export default function AddToCalendar({ shareButton = null }) {
 
   return (
     <div className="closing-actions-wrap">
-      <div className="closing-cta-row">
-        <motion.button
-          type="button"
-          className="royal-gold-btn calendar-btn"
-          onClick={handleAddToCalendar}
-          aria-label="Add Nikah ceremony to Google Calendar"
-          {...buttonTapHover}
-        >
-          {added ? (
-            <>
-              <Check size={18} aria-hidden="true" />
-              <span>Event Opened</span>
-            </>
-          ) : (
-            <>
-              <Calendar size={18} aria-hidden="true" />
-              <span>Save to Calendar</span>
-            </>
-          )}
-        </motion.button>
-
-        {shareButton}
-      </div>
+      <motion.button
+        type="button"
+        className="royal-gold-btn calendar-btn"
+        onClick={handleAddToCalendar}
+        aria-label="Add Nikah ceremony to Google Calendar"
+        {...buttonTapHover}
+      >
+        {added ? (
+          <>
+            <Check size={18} aria-hidden="true" />
+            <span>Event Opened</span>
+          </>
+        ) : (
+          <>
+            <Calendar size={18} aria-hidden="true" />
+            <span>Save to Calendar</span>
+          </>
+        )}
+      </motion.button>
 
       {/* Royal Monogram & Family Blessing Seal */}
       <div className="royal-family-seal" aria-hidden="true">
