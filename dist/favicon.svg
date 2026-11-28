@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#073B32"/>
+  <path d="M10 54V30C10 18 20 12 32 8C44 12 54 18 54 30V54" stroke="#C6A45A" stroke-width="2" fill="none"/>
+  <path d="M14 54V31C14 21 22 15.5 32 12C42 15.5 50 21 50 31V54" stroke="#DCC99C" stroke-width="0.9" stroke-opacity="0.6" fill="none"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#F7F0DF" letter-spacing="1">MK</text>
+</svg>
