@@ -5,7 +5,7 @@ export const ROYAL_EASE = [0.22, 1, 0.36, 1];
 
 export const DEFAULT_VIEWPORT = {
   once: true,
-  amount: 0.16,
+  amount: 0.08,
 };
 
 export const fadeIn = {
@@ -97,12 +97,11 @@ export const staggerContainer = {
 };
 
 export const imageReveal = {
-  hidden: { opacity: 0, scale: 1.04 },
+  hidden: { opacity: 0 },
   visible: (delay = 0) => ({
     opacity: 1,
-    scale: 1,
     transition: {
-      duration: 0.9,
+      duration: 0.65,
       delay,
       ease: ROYAL_EASE,
     },

@@ -62,7 +62,7 @@ export default function FeaturedMemories({ onSelectPhoto }) {
                 <motion.img
                   src={memory.src}
                   alt={memory.alt}
-                  loading="eager"
+                  loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   style={{ objectPosition: memory.objectPosition }}
                   variants={imageReveal}

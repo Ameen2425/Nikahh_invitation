@@ -48,13 +48,13 @@
 
 @keyframes petalSway {
   0% {
-    transform: translateX(-14px) rotate(0deg) rotateX(15deg);
+    transform: translate3d(-10px, 0, 0) rotate(-12deg);
   }
   50% {
-    transform: translateX(12px) rotate(130deg) rotateY(25deg);
+    transform: translate3d(10px, 0, 0) rotate(75deg);
   }
   100% {
-    transform: translateX(-10px) rotate(260deg) rotateX(-15deg);
+    transform: translate3d(-6px, 0, 0) rotate(165deg);
   }
 }
 
@@ -138,6 +138,33 @@
   }
   50% {
     height: 14px;
+  }
+}
+
+/* Mobile Performance Tuning */
+@media (max-width: 768px) {
+  /* Reduce petal count from 14 to 6 on mobile to guarantee smooth 60fps */
+  .rose-petal-track:nth-child(n+7) {
+    display: none !important;
+  }
+
+  .rose-petal-shape {
+    box-shadow: none !important;
+  }
+
+  /* Simplify ripple rings: keep 1 gentle ring, hide extra layers and heavy blur */
+  .ripple-ring-rose,
+  .ripple-ring-gold {
+    display: none !important;
+  }
+
+  .ripple-ring {
+    box-shadow: 0 0 8px rgba(198, 164, 90, 0.25) !important;
+  }
+
+  /* Reduce opening screen floating particles on mobile */
+  .gold-particle:nth-child(n+5) {
+    display: none !important;
   }
 }
 

@@ -119,6 +119,17 @@ a:focus-visible {
   z-index: 2;
 }
 
+/* GPU Performance containment for smooth 60fps scrolling on mobile devices */
+#family,
+#ring-exchange,
+#portraits,
+#countdown,
+#venue,
+#closing-dua {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
 .section-header {
   text-align: center;
   max-width: 680px;
@@ -161,27 +172,40 @@ a:focus-visible {
   position: relative;
   background: linear-gradient(
     155deg,
-    rgba(13, 81, 67, 0.56) 0%,
-    rgba(5, 42, 36, 0.84) 100%
+    rgba(14, 86, 72, 0.94) 0%,
+    rgba(5, 42, 36, 0.98) 100%
   );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(198, 164, 90, 0.45);
   box-shadow:
-    0 24px 56px rgba(2, 20, 17, 0.58),
-    0 0 32px rgba(198, 164, 90, 0.08),
-    inset 0 1px 0 rgba(247, 240, 223, 0.14),
-    inset 0 0 28px rgba(198, 164, 90, 0.06);
+    0 18px 45px rgba(2, 20, 17, 0.58),
+    0 0 24px rgba(198, 164, 90, 0.08),
+    inset 0 1px 0 rgba(247, 240, 223, 0.14);
+}
+
+@media (min-width: 769px) {
+  .emerald-glass {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
 .emerald-glass-soft {
-  background: rgba(13, 81, 67, 0.36);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(
+    155deg,
+    rgba(14, 86, 72, 0.88) 0%,
+    rgba(7, 50, 42, 0.95) 100%
+  );
   border: 1px solid rgba(198, 164, 90, 0.28);
   box-shadow:
-    0 12px 32px rgba(2, 20, 17, 0.35),
+    0 10px 24px rgba(2, 20, 17, 0.35),
     inset 0 1px 0 rgba(247, 240, 223, 0.08);
+}
+
+@media (min-width: 769px) {
+  .emerald-glass-soft {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 /* Ornamental Gold Divider with Islamic Arabesque Medallion */
@@ -279,9 +303,7 @@ a:focus-visible {
   padding: 0.78rem 1.5rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold-strong);
-  background: rgba(7, 59, 50, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(7, 59, 50, 0.88);
   color: var(--warm-ivory);
   font-size: 0.88rem;
   font-weight: 500;
@@ -290,6 +312,13 @@ a:focus-visible {
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (min-width: 769px) {
+  .royal-outline-btn {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
 }
 
 .royal-outline-btn:hover {
@@ -369,8 +398,7 @@ a:focus-visible {
   position: absolute;
   inset: -12px 10px 10px;
   border-radius: 18px;
-  background: radial-gradient(circle at 50% 35%, rgba(247, 240, 223, 0.72) 0%, rgba(198, 164, 90, 0.42) 45%, transparent 75%);
-  filter: blur(14px);
+  background: radial-gradient(circle at 50% 35%, rgba(247, 240, 223, 0.6) 0%, rgba(198, 164, 90, 0.28) 38%, rgba(198, 164, 90, 0) 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -419,7 +447,7 @@ a:focus-visible {
   backface-visibility: hidden;
   z-index: 4;
   pointer-events: none;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  will-change: transform;
 }
 
 .envelope-flap-svg {
@@ -820,12 +848,15 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.92) contrast(1.04) brightness(1.02);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ring-memory-card:hover .ring-frame-inner img {
-  transform: scale(1.025);
+@media (hover: hover) and (pointer: fine) {
+  .ring-frame-inner img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ring-memory-card:hover .ring-frame-inner img {
+    transform: scale(1.025);
+  }
 }
 
 .mughal-corner {
@@ -933,12 +964,15 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.92) contrast(1.04) brightness(1.02);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.editorial-portrait-card:hover .editorial-frame img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .editorial-frame img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .editorial-portrait-card:hover .editorial-frame img {
+    transform: scale(1.03);
+  }
 }
 
 .editorial-caption-wrap {
@@ -1124,13 +1158,19 @@ a:focus-visible {
   gap: 0.35rem;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-pill);
-  background: rgba(5, 42, 36, 0.86);
+  background: rgba(5, 42, 36, 0.94);
   border: 1px solid rgba(198, 164, 90, 0.5);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--antique-gold-bright);
-  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 769px) {
+  .venue-map-pill {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
 }
 
 .venue-map-pill.is-subtle {
@@ -1316,13 +1356,19 @@ a:focus-visible {
   gap: 0.65rem;
   padding: 0.55rem 0.95rem 0.55rem 0.6rem;
   border-radius: var(--radius-pill);
-  background: rgba(7, 59, 50, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(6, 42, 35, 0.95);
   border: 1px solid rgba(198, 164, 90, 0.52);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
   color: var(--warm-ivory);
   cursor: pointer;
+}
+
+@media (min-width: 769px) {
+  .music-player-float {
+    background: rgba(7, 59, 50, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
 .music-player-icon {

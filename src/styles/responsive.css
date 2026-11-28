@@ -1,5 +1,42 @@
 /* Mobile-First Responsive Breakpoints */
 
+/* Mobile Optimization (<= 768px): Zero-lag GPU rendering */
+@media (max-width: 768px) {
+  /* Disable expensive backdrop blurs across all scrolling elements */
+  .emerald-glass,
+  .emerald-glass-soft,
+  .royal-outline-btn,
+  .family-card,
+  .ring-memory-card,
+  .editorial-portrait-card,
+  .countdown-card,
+  .countdown-niche-body,
+  .venue-card,
+  .closing-dua-card,
+  .music-player-float,
+  .swiper-nav-btn {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Simplify multi-layer box shadows to lightweight single shadow */
+  .family-card,
+  .ring-memory-card,
+  .editorial-portrait-card,
+  .countdown-card,
+  .venue-card,
+  .closing-dua-card {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* Hardware accelerate frames without memory blowup */
+  .ring-frame-inner,
+  .editorial-frame {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+}
+
 /* Smallest target phones: 360px - 375px */
 @media (max-width: 380px) {
   .hero-arch-frame {
