@@ -18,7 +18,7 @@ export default function AddToCalendar() {
       `Nikah Ceremony: ${INVITATION.groom.name} & ${INVITATION.bride.name}`
     );
     const details = encodeURIComponent(
-      `Assalamu Alaikum. You are warmly invited to celebrate the blessed Nikah ceremony of SHAIK MAHABOOB BASHA and KURSHEED BEE.\n\nVenue: ${INVITATION.venue.address}\n\nMap: ${INVITATION.venue.mapsUrl}`
+      `Assalamu Alaikum. You are warmly invited to celebrate the blessed Nikah ceremony of SHAIK MAHABOOB BASHA and KHURSHEED BEE.\n\nVenue: ${INVITATION.venue.address}\n\nMap: ${INVITATION.venue.mapsUrl}`
     );
     const location = encodeURIComponent(INVITATION.venue.address);
 

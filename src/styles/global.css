@@ -110,6 +110,19 @@ a:focus-visible {
   isolation: isolate;
 }
 
+.royal-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #9B7932, #D8B972, #ECC880);
+  z-index: 95;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(198, 164, 90, 0.45);
+}
+
 .section-container {
   position: relative;
   width: 100%;
@@ -439,43 +452,85 @@ a:focus-visible {
 /* Gold Embossed Title Plaque at Top of Envelope */
 .envelope-embossed-title {
   position: absolute;
-  top: clamp(10px, 2.8vw, 18px);
+  top: clamp(8px, 2.2vw, 14px);
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  padding: 0.36rem 1.05rem 0.38rem;
+  border-radius: 16px;
+  background: rgba(4, 28, 23, 0.88);
+  border: 1px solid rgba(198, 164, 90, 0.55);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.52),
+    0 0 14px rgba(198, 164, 90, 0.14),
+    inset 0 1px 0 rgba(247, 240, 223, 0.18);
+  z-index: 5;
+  pointer-events: none;
+  max-width: calc(100% - 28px);
+  text-align: center;
+}
+
+.envelope-primary-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.38rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: rgba(4, 28, 23, 0.88);
-  border: 1.2px solid rgba(236, 200, 128, 0.65);
-  box-shadow:
-    0 4px 18px rgba(0, 0, 0, 0.55),
-    0 0 16px rgba(236, 200, 128, 0.16),
-    inset 0 1px 0 rgba(255, 245, 225, 0.25);
-  z-index: 5;
-  pointer-events: none;
+  gap: 0.5rem;
+}
+
+.envelope-ornament-line {
+  width: clamp(14px, 4vw, 24px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 185, 114, 0.8), transparent);
+  flex-shrink: 0;
+}
+
+.envelope-embossed-primary {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 3vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #E2C78B;
+  line-height: 1.15;
   white-space: nowrap;
 }
 
-.envelope-embossed-sparkle {
-  font-size: 0.6rem;
-  color: #ECC880;
-  opacity: 0.95;
-  filter: drop-shadow(0 0 4px rgba(236, 200, 128, 0.8));
+.envelope-secondary-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
 }
 
-.envelope-embossed-text {
+.envelope-embossed-sparkle {
+  font-size: 0.48rem;
+  color: #C6A45A;
+  opacity: 0.88;
+  flex-shrink: 0;
+}
+
+.envelope-embossed-secondary {
+  display: inline-flex;
+  align-items: baseline;
   font-family: var(--font-display);
-  font-size: clamp(0.74rem, 2.3vw, 0.88rem);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: clamp(0.54rem, 1.75vw, 0.66rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  background: linear-gradient(135deg, #FFF8E7 0%, #ECC880 35%, #D4AE5E 70%, #9B7932 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.6));
+  color: #C6A45A;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.envelope-char {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 .envelope-flap-3d {
@@ -620,6 +675,20 @@ a:focus-visible {
   margin-bottom: 0.65rem;
 }
 
+.revealed-card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 2.2vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #D8B972;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(198, 164, 90, 0.28);
+  display: inline-block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .revealed-names {
   font-family: var(--font-display);
   font-size: clamp(1.38rem, 4.8vw, 1.78rem);
@@ -693,6 +762,17 @@ a:focus-visible {
   border-radius: 330px 330px 20px 20px;
   border: 1px solid rgba(220, 201, 156, 0.24);
   pointer-events: none;
+}
+
+.hero-card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #D8B972;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
 .hero-bismillah-ar {
@@ -1392,7 +1472,7 @@ a:focus-visible {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 60;
+  z-index: 110;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;

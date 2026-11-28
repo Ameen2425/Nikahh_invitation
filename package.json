@@ -1,9 +1,9 @@
 {
-  "name": "nikah-invitation-mahaboob-kursheed",
+  "name": "nikah-invitation-mahaboob-khursheed",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Royal Emerald & Gold Muslim Nikah Invitation for Shaik Mahaboob Basha & Kursheed Bee",
+  "description": "Royal Emerald & Gold Muslim Nikah Invitation for Shaik Mahaboob Basha & Khursheed Bee",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

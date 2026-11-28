@@ -57,6 +57,16 @@ export default function Hero() {
         </motion.div>
 
         <motion.p
+          className="hero-card-heading"
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.15}
+        >
+          {INVITATION.cardTitle}
+        </motion.p>
+
+        <motion.p
           className="hero-bismillah-ar"
           lang="ar"
           dir="rtl"

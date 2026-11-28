@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { INVITATION } from './data/invitation';
 import Opening from './components/Opening';
 import Hero from './components/Hero';
@@ -18,9 +18,12 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
+  const [hasMusicPlayedOnce, setHasMusicPlayedOnce] = useState(false);
   const audioRef = useRef(null);
   const userPausedManually = useRef(false);
   const wasPlayingBeforeLeave = useRef(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
 
   useEffect(() => {
     const audio = new Audio(INVITATION.music.src);
@@ -28,6 +31,10 @@ export default function App() {
     audio.preload = 'auto';
     audio.volume = 0.6;
 
+    const handlePlaying = () => {
+      setIsPlaying(true);
+      setHasMusicPlayedOnce(true);
+    };
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
     const handleError = () => {
@@ -35,6 +42,7 @@ export default function App() {
       setIsPlaying(false);
     };
 
+    audio.addEventListener('playing', handlePlaying);
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
     audio.addEventListener('ended', handlePause);
@@ -85,6 +93,7 @@ export default function App() {
 
     return () => {
       audio.pause();
+      audio.removeEventListener('playing', handlePlaying);
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
       audio.removeEventListener('ended', handlePause);
@@ -104,9 +113,12 @@ export default function App() {
     try {
       userPausedManually.current = false;
       await audio.play();
-    } catch {
-      // Browser blocked playback or audio file missing/corrupt; keep state accurate.
+    } catch (err) {
+      // Browser blocked autoplay or audio file failed; keep state accurate.
       setIsPlaying(false);
+      if (err && err.name !== 'NotAllowedError') {
+        setAudioError(true);
+      }
     }
   }, [audioError]);
 
@@ -129,8 +141,11 @@ export default function App() {
         userPausedManually.current = false;
         wasPlayingBeforeLeave.current = false;
         await audio.play();
-      } catch {
+      } catch (err) {
         setIsPlaying(false);
+        if (err && err.name !== 'NotAllowedError') {
+          setAudioError(true);
+        }
       }
     } else {
       userPausedManually.current = true;
@@ -143,11 +158,24 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="invitation-shell">
         <AnimatePresence mode="wait">
-          {!isOpened && <Opening key="opening-screen" onOpen={handleOpenInvitation} />}
+          {!isOpened && (
+            <Opening
+              key="opening-screen"
+              onOpen={handleOpenInvitation}
+              onRequestMusic={startMusicSafely}
+              hasMusicPlayedOnce={hasMusicPlayedOnce}
+              audioError={audioError}
+            />
+          )}
         </AnimatePresence>
 
         {isOpened && (
           <>
+            <motion.div
+              className="royal-scroll-progress"
+              style={{ scaleX }}
+              aria-hidden="true"
+            />
             <RosePetalAtmosphere active={isOpened} />
 
             <main>
@@ -160,12 +188,6 @@ export default function App() {
               <ClosingDua />
             </main>
 
-            <MusicPlayer
-              isPlaying={isPlaying}
-              hasError={audioError}
-              onToggle={handleToggleMusic}
-            />
-
             <Lightbox
               activeIndex={lightboxIndex}
               onClose={() => setLightboxIndex(null)}
@@ -173,6 +195,12 @@ export default function App() {
             />
           </>
         )}
+
+        <MusicPlayer
+          isPlaying={isPlaying}
+          hasError={audioError}
+          onToggle={handleToggleMusic}
+        />
       </div>
     </MotionConfig>
   );

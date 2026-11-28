@@ -1,8 +1,11 @@
 export const INVITATION = {
-  envelopeTitle: "ABDUL'S INVITATION",
+  envelopeTitle: "AKM'S GRAND INVITATION",
+  envelopePrimary: "AKM'S",
+  envelopeSecondary: 'GRAND INVITATION',
+  cardTitle: "ABDUL'S NIKAH INVITATION",
   bismillahArabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   bismillahEnglish: 'In the Name of Allah, the Most Gracious, the Most Merciful',
-  title: 'Nikah Invitation',
+  title: "ABDUL'S NIKAH INVITATION",
   subtitle: 'Together with their families, joyfully invite you to grace the sacred Nikah ceremony of',
   groom: {
     name: 'SHAIK MAHABOOB BASHA',
@@ -10,7 +13,7 @@ export const INVITATION = {
     fatherName: 'SHAIK AFZAL',
   },
   bride: {
-    name: 'KURSHEED BEE',
+    name: 'KHURSHEED BEE',
     relationLabel: 'Daughter of',
     fatherName: 'ABDUL MADEEN',
   },
@@ -35,9 +38,9 @@ export const INVITATION = {
       'Your presence and heartfelt duas are the greatest gift as we begin this blessed journey together.',
   },
   share: {
-    title: 'Nikah Invitation | SHAIK MAHABOOB BASHA & KURSHEED BEE',
+    title: 'Nikah Invitation | SHAIK MAHABOOB BASHA & KHURSHEED BEE',
     text:
-      'Assalamu Alaikum. With love and duas, we invite you to celebrate the Nikah of SHAIK MAHABOOB BASHA and KURSHEED BEE on Sunday, 3 January 2027 at 11:30 AM at Alamkrutha Function Hall, Gudivada.',
+      'Assalamu Alaikum. With love and duas, we invite you to celebrate the Nikah of SHAIK MAHABOOB BASHA and KHURSHEED BEE on Sunday, 3 January 2027 at 11:30 AM at Alamkrutha Function Hall, Gudivada.',
   },
   music: {
     src: '/audio/background.mp3',

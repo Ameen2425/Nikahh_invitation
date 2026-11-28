@@ -4,10 +4,48 @@ import { INVITATION } from '../data/invitation';
 import { ROYAL_EASE, fadeDown, fadeUp } from '../animations/variants';
 import RippleEffect from './RippleEffect';
 
-export default function Opening({ onOpen }) {
+const envelopeTitleContainer = {
+  resting: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.068,
+      delayChildren: 0.06,
+    },
+  },
+};
+
+const envelopeCharVariant = {
+  resting: {
+    opacity: 1,
+    y: 0,
+    textShadow: '0 1px 2px rgba(2, 16, 13, 0.85), 0 0 6px rgba(198, 164, 90, 0.18)',
+  },
+  visible: {
+    opacity: [0, 1],
+    y: [8, 0],
+    textShadow: [
+      '0 1px 2px rgba(2, 16, 13, 0.8), 0 0 0px rgba(198, 164, 90, 0)',
+      '0 1px 2px rgba(2, 16, 13, 0.85), 0 0 12px rgba(198, 164, 90, 0.36)',
+    ],
+    transition: {
+      duration: 0.48,
+      ease: ROYAL_EASE,
+    },
+  },
+};
+
+export default function Opening({
+  onOpen,
+  onRequestMusic,
+  hasMusicPlayedOnce = false,
+  audioError = false,
+}) {
   // Phases: 'idle' | 'opening' | 'card'
   const [phase, setPhase] = useState('idle');
   const hasTriggeredRef = useRef(false);
+
+  const primaryChars = useMemo(() => Array.from(INVITATION.envelopePrimary), []);
+  const secondaryChars = useMemo(() => Array.from(INVITATION.envelopeSecondary), []);
 
   const particles = useMemo(
     () => [
@@ -27,8 +65,9 @@ export default function Opening({ onOpen }) {
     if (hasTriggeredRef.current) return;
     hasTriggeredRef.current = true;
     setPhase('opening');
+    onRequestMusic?.();
 
-    // Slide out the Warm Ivory invitation card after the flap opens
+    // Slide out the invitation card after the flap opens
     setTimeout(() => {
       setPhase('card');
     }, 620);
@@ -41,6 +80,7 @@ export default function Opening({ onOpen }) {
 
   const isOpening = phase !== 'idle';
   const showCard = phase === 'card';
+  const shouldAnimateLetters = hasMusicPlayedOnce && !audioError;
 
   return (
     <motion.div
@@ -236,11 +276,45 @@ export default function Opening({ onOpen }) {
               </svg>
 
               {/* Gold Embossed Title at Top of Envelope */}
-              <div className="envelope-embossed-title" aria-hidden="true">
-                <span className="envelope-embossed-sparkle">✦</span>
-                <span className="envelope-embossed-text">{INVITATION.envelopeTitle}</span>
-                <span className="envelope-embossed-sparkle">✦</span>
-              </div>
+              <motion.div
+                className="envelope-embossed-title"
+                variants={envelopeTitleContainer}
+                initial="resting"
+                animate={shouldAnimateLetters ? 'visible' : 'resting'}
+                aria-label={INVITATION.envelopeTitle}
+              >
+                <div className="envelope-primary-row">
+                  <span className="envelope-ornament-line" aria-hidden="true" />
+                  <span className="envelope-embossed-primary">
+                    {primaryChars.map((char, idx) => (
+                      <motion.span
+                        key={`p-${idx}`}
+                        className="envelope-char"
+                        variants={envelopeCharVariant}
+                      >
+                        {char === ' ' ? '\u00A0' : char}
+                      </motion.span>
+                    ))}
+                  </span>
+                  <span className="envelope-ornament-line" aria-hidden="true" />
+                </div>
+
+                <div className="envelope-secondary-row">
+                  <span className="envelope-embossed-sparkle" aria-hidden="true">✦</span>
+                  <span className="envelope-embossed-secondary">
+                    {secondaryChars.map((char, idx) => (
+                      <motion.span
+                        key={`s-${idx}`}
+                        className="envelope-char"
+                        variants={envelopeCharVariant}
+                      >
+                        {char === ' ' ? '\u00A0' : char}
+                      </motion.span>
+                    ))}
+                  </span>
+                  <span className="envelope-embossed-sparkle" aria-hidden="true">✦</span>
+                </div>
+              </motion.div>
             </motion.div>
 
             {/* Gold Wax Seal — centered via flex wrapper so Framer Motion scale never shifts position */}
@@ -335,12 +409,12 @@ export default function Opening({ onOpen }) {
                 </div>
 
                 <motion.p
-                  className="revealed-eyebrow"
+                  className="revealed-eyebrow revealed-card-heading"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: 0.08, ease: ROYAL_EASE }}
                 >
-                  {INVITATION.title}
+                  {INVITATION.cardTitle}
                 </motion.p>
 
                 <motion.h1
