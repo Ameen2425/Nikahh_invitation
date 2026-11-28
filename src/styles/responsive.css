@@ -85,6 +85,15 @@
   }
 }
 
+/* Mobile 2-col Gallery: center final odd portrait so no empty gap appears */
+@media (max-width: 639px) {
+  .editorial-portrait-card.is-portrait:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 248px);
+    justify-self: center;
+  }
+}
+
 /* Tablet & Larger Screens (>= 640px) */
 @media (min-width: 640px) {
   .family-grid {

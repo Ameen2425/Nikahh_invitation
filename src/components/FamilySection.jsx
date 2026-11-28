@@ -38,6 +38,8 @@ export default function FamilySection() {
           whileHover={{ y: -3 }}
           transition={{ duration: 0.3 }}
         >
+          <span className="mughal-corner mughal-corner-tl" aria-hidden="true" />
+          <span className="mughal-corner mughal-corner-tr" aria-hidden="true" />
           <div className="family-card-arch-top" aria-hidden="true" />
           <span className="family-role-badge">The Groom</span>
           <h3 className="family-person-name">{INVITATION.groom.name}</h3>
@@ -60,6 +62,8 @@ export default function FamilySection() {
           whileHover={{ y: -3 }}
           transition={{ duration: 0.3 }}
         >
+          <span className="mughal-corner mughal-corner-tl" aria-hidden="true" />
+          <span className="mughal-corner mughal-corner-tr" aria-hidden="true" />
           <div className="family-card-arch-top" aria-hidden="true" />
           <span className="family-role-badge">The Bride</span>
           <h3 className="family-person-name">{INVITATION.bride.name}</h3>
